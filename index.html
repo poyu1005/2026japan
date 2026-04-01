@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>🗾 日本 11 天旅遊 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1510;
+  --paper: #faf6f0;
+  --card: #ffffff;
+  --muted: #7a6e65;
+  --line: #ede5db;
+  --red: #b22222;
+  --red-soft: rgba(178,34,34,0.08);
+  --gold: #c9943a;
+  --gold-soft: rgba(201,148,58,0.1);
+  --green: #3d6b50;
+  --green-soft: rgba(61,107,80,0.08);
+  --nav-h: 72px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 16px);
+  overflow-x:hidden;
+}
+
+/* ── HERO / STICKY HEADER ── */
+.hero{
+  background:var(--ink);
+  padding:28px 16px 20px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(201,148,58,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 5% 90%, rgba(178,34,34,0.12) 0%, transparent 45%);
+  pointer-events:none;
+}
+.hero-kicker{
+  font-size:10px;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);font-family:'Noto Serif TC',serif;font-weight:400;
+  margin-bottom:8px;position:relative;
+}
+.hero-title{
+  font-family:'DM Serif Display',serif;
+  font-size:30px;line-height:1.15;color:#fff;position:relative;
+}
+.hero-title em{color:var(--gold);font-style:italic;}
+.hero-route{
+  font-size:12px;color:rgba(255,255,255,0.45);
+  margin-top:8px;letter-spacing:0.08em;position:relative;
+}
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;position:relative;
+}
+.hero-chip{
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.7);
+  border-radius:20px;padding:5px 11px;font-size:11px;
+}
+.hero-chip.hot{background:rgba(178,34,34,0.25);border-color:rgba(178,34,34,0.4);color:#ffc2c2;}
+
+/* ── TAB BAR ── */
+.tab-bar{
+  display:flex;background:rgba(28,21,16,0.97);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  overflow-x:auto;scrollbar-width:none;
+  position:sticky;top:0;z-index:80;
+}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:0 0 auto;padding:11px 15px;
+  font-family:'Noto Sans TC',sans-serif;font-size:11.5px;letter-spacing:0.04em;
+  color:rgba(255,255,255,0.4);background:none;border:none;cursor:pointer;
+  white-space:nowrap;position:relative;transition:color 0.2s;
+}
+.tab-btn.active{color:var(--gold);}
+.tab-btn.active::after{
+  content:'';position:absolute;bottom:0;left:15px;right:15px;height:2px;
+  background:var(--gold);border-radius:2px 2px 0 0;
+}
+
+/* ── PAGES ── */
+.page{display:none;padding:16px;}
+.page.active{display:block;animation:fadeUp 0.25s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION LABEL ── */
+.sec-label{
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;
+  display:flex;align-items:center;gap:8px;
+  margin:20px 0 10px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line);}
+
+/* ── OVERVIEW CARD ── */
+.overview-card{
+  background:var(--ink);
+  border-radius:16px;padding:18px;
+  margin-bottom:14px;position:relative;overflow:hidden;
+}
+.overview-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 100% 0%, rgba(201,148,58,0.12) 0%, transparent 60%);
+  pointer-events:none;
+}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;position:relative;}
+.ov-item{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px;}
+.ov-k{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}
+.ov-v{font-size:14px;font-weight:700;color:#fff;}
+.ov-btns{display:flex;flex-wrap:wrap;gap:8px;position:relative;}
+.ov-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+  color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;
+  text-decoration:none;font-family:'Noto Sans TC',sans-serif;font-weight:500;
+  transition:background 0.15s;
+}
+.ov-btn:hover{background:rgba(255,255,255,0.14);}
+.ov-btn.primary{background:var(--red);border-color:var(--red);}
+
+/* ── ALERT ── */
+.alert{
+  background:rgba(178,34,34,0.07);
+  border:1px solid rgba(178,34,34,0.18);
+  border-left:3px solid var(--red);
+  border-radius:0 12px 12px 0;
+  padding:12px 14px;margin-bottom:14px;
+  font-size:13px;line-height:1.6;color:#7a1a1a;
+}
+.alert strong{color:var(--red);}
+
+/* ── DAY ACCORDION ── */
+.day-wrap{margin-bottom:10px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);}
+.day-head{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;cursor:pointer;user-select:none;
+  background:var(--card);
+}
+.day-num-badge{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--ink);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:8px;letter-spacing:0.05em;text-transform:uppercase;color:var(--gold);
+  font-weight:700;line-height:1;gap:2px;
+}
+.day-num-badge span{font-size:15px;color:#fff;font-family:'DM Serif Display',serif;letter-spacing:0;}
+.day-info{flex:1;min-width:0;}
+.day-date{font-size:11px;color:var(--muted);letter-spacing:0.05em;}
+.day-title{font-size:15px;font-weight:700;line-height:1.3;margin-top:1px;}
+.day-desc{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.day-arrow{color:var(--muted);font-size:16px;transition:transform 0.25s;flex-shrink:0;}
+.day-wrap.open .day-arrow{transform:rotate(180deg);}
+.day-body{display:none;border-top:1px solid var(--line);}
+.day-wrap.open .day-body{display:block;}
+
+/* ── TIP GRID ── */
+.tip-grid{
+  display:grid;grid-template-columns:1fr;gap:8px;
+  padding:14px;background:#fdfaf7;
+}
+@media(min-width:400px){.tip-grid{grid-template-columns:repeat(3,1fr);}}
+.tip-box{
+  background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;
+}
+.tip-box-title{
+  font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;
+}
+.tip-box-body{font-size:12px;line-height:1.6;color:#555;}
+
+/* ── HIGHLIGHT ── */
+.highlight{
+  background:linear-gradient(135deg,#fffbf0,#fff8e6);
+  border:1px solid #f0e0a0;border-radius:12px;
+  padding:11px 14px;margin:14px;
+  font-size:13px;line-height:1.65;color:#6b4d10;
+}
+.highlight.upgrade{
+  background:linear-gradient(135deg,rgba(178,34,34,0.04),rgba(178,34,34,0.02));
+  border-color:rgba(178,34,34,0.15);color:#6b1414;
+}
+
+/* ── TIMELINE ── */
+.timeline{padding:14px 14px 6px;}
+.tl-item{
+  display:grid;grid-template-columns:56px 1fr;
+  gap:0 10px;margin-bottom:14px;position:relative;
+}
+.tl-item:not(:last-child)::after{
+  content:'';position:absolute;
+  left:24px;top:20px;bottom:-8px;width:1.5px;
+  background:var(--line);
+}
+.tl-time{
+  font-size:11px;color:var(--red);font-weight:700;
+  text-align:right;padding-top:3px;line-height:1.3;
+}
+.tl-dot{
+  position:absolute;left:18px;top:4px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--card);border:2.5px solid var(--red);
+  box-shadow:0 0 0 3px var(--red-soft);
+}
+.tl-content{padding-left:4px;}
+.tl-spot{font-size:14px;font-weight:700;line-height:1.4;}
+.tl-desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.tl-tag{
+  background:#f5f0ea;border:1px solid #e5ddd3;
+  border-radius:20px;padding:3px 9px;font-size:11px;color:#7a6e65;
+}
+.tl-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+.tl-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--red);color:#fff;
+  border-radius:9px;padding:7px 12px;font-size:12px;font-weight:600;
+  text-decoration:none;font-family:'Noto Sans TC',sans-serif;
+  box-shadow:0 4px 12px rgba(178,34,34,0.2);
+}
+.tl-btn.secondary{
+  background:#fff;color:var(--ink);
+  border:1px solid var(--line);box-shadow:none;
+}
+.tl-btn.green{background:var(--green);box-shadow:0 4px 12px rgba(61,107,80,0.2);}
+
+/* DAY BUDGET STRIP */
+.day-budget{
+  margin:0 14px 14px;
+  background:var(--gold-soft);border:1px solid rgba(201,148,58,0.15);
+  border-radius:10px;padding:9px 13px;
+  font-size:12px;color:#7a5e20;
+  display:flex;align-items:center;gap:6px;
+}
+
+/* ── FLIGHT CARD ── */
+.flight-card{
+  background:var(--ink);border-radius:16px;
+  padding:20px;margin-bottom:12px;
+  position:relative;overflow:hidden;
+}
+.flight-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 0%, rgba(201,148,58,0.14) 0%,transparent 55%);
+  pointer-events:none;
+}
+.fl-route{display:flex;align-items:center;gap:8px;position:relative;}
+.fl-city{text-align:center;}
+.fl-code{font-family:'DM Serif Display',serif;font-size:26px;color:#fff;}
+.fl-name{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;}
+.fl-mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.fl-num{font-size:11px;color:var(--gold);font-weight:600;}
+.fl-bar{width:100%;height:1px;background:linear-gradient(to right,var(--gold),rgba(201,148,58,0.2));}
+.fl-dur{font-size:10px;color:rgba(255,255,255,0.3);}
+.fl-times{display:flex;justify-content:space-between;margin-top:14px;position:relative;}
+.fl-t{font-family:'DM Serif Display',serif;font-size:24px;color:#fff;}
+.fl-d{font-size:11px;color:rgba(255,255,255,0.4);margin-top:3px;}
+.fl-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.07);position:relative;}
+.fl-chip{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.55);border-radius:7px;padding:4px 9px;font-size:11px;}
+
+/* ── TRANSPORT TABLE ── */
+.tr-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px;}
+.tr-row{
+  display:grid;grid-template-columns:1fr auto;
+  padding:13px 16px;border-bottom:1px solid var(--line);gap:10px;align-items:center;
+}
+.tr-row:last-child{border-bottom:none;}
+.tr-from-to{font-size:13px;font-weight:600;}
+.tr-method{font-size:11px;color:var(--muted);margin-top:2px;}
+.tr-right{text-align:right;}
+.tr-time{font-size:13px;font-weight:700;color:var(--red);}
+.tr-cost{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ── HOTEL CARD ── */
+.hotel-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px;}
+.hotel-head{background:var(--green);color:#fff;padding:11px 16px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.hotel-body{padding:16px;}
+.hotel-name{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;line-height:1.3;}
+.hotel-name-en{font-size:11px;color:var(--muted);margin-top:3px;}
+.hotel-addr{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;}
+.hotel-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.hotel-tag{background:var(--green-soft);border:1px solid rgba(61,107,80,0.15);color:var(--green);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:500;}
+.hotel-info{background:#f8f5f0;border-radius:10px;padding:11px 13px;margin-top:10px;font-size:12px;line-height:1.8;color:#555;}
+.hotel-warn{background:rgba(178,34,34,0.05);border:1px solid rgba(178,34,34,0.12);border-radius:10px;padding:10px 13px;margin-top:8px;font-size:12px;color:#7a1a1a;line-height:1.6;}
+
+/* ── CHECKLIST ── */
+.cl-section{margin-bottom:20px;}
+.cl-section-title{font-size:13px;font-weight:700;padding:9px 0;border-bottom:1px solid var(--line);margin-bottom:8px;display:flex;align-items:center;gap:7px;}
+.cl-item{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid rgba(26,18,8,0.04);cursor:pointer;}
+.cl-box{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:#fff;transition:all 0.15s;font-size:12px;}
+.cl-item.done .cl-box{background:var(--green);border-color:var(--green);color:#fff;}
+.cl-item.done .cl-label{opacity:0.4;text-decoration:line-through;}
+.cl-label{font-size:13px;line-height:1.4;}
+.cl-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ── BUDGET ── */
+.budget-hero{background:var(--ink);border-radius:16px;padding:22px;margin-bottom:16px;text-align:center;position:relative;overflow:hidden;}
+.budget-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -20%,rgba(201,148,58,0.18) 0%,transparent 65%);pointer-events:none;}
+.bh-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);position:relative;}
+.bh-amount{font-family:'DM Serif Display',serif;font-size:42px;color:var(--gold);position:relative;margin:6px 0;}
+.bh-sub{font-size:12px;color:rgba(255,255,255,0.35);position:relative;}
+.budget-rows{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px;}
+.b-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);gap:12px;}
+.b-row:last-child{border-bottom:none;}
+.b-icon-wrap{width:34px;height:34px;background:var(--paper);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.b-label-wrap{flex:1;}
+.b-label{font-size:13px;font-weight:600;}
+.b-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.b-amount{font-size:14px;font-weight:800;text-align:right;white-space:nowrap;}
+.b-amount.paid{color:var(--green);}
+.b-bar{height:4px;background:var(--line);border-radius:2px;margin:0 16px 14px;overflow:hidden;}
+.b-bar-fill{height:100%;background:linear-gradient(to right,var(--gold),var(--red));border-radius:2px;transition:width 1s ease;}
+
+/* ── INFO CARDS ── */
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;}
+.ic-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.ic-body{font-size:13px;color:#444;line-height:1.7;}
+.ic-highlight{background:var(--gold-soft);border-left:3px solid var(--gold);padding:9px 12px;border-radius:0 8px 8px 0;margin:8px 0;font-size:13px;color:#6b4d10;line-height:1.5;}
+.ic-warn{background:var(--red-soft);border-left:3px solid var(--red);padding:9px 12px;border-radius:0 8px 8px 0;margin:8px 0;font-size:13px;color:#7a1a1a;line-height:1.5;}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:calc(var(--nav-h) + var(--safe-bottom));
+  background:rgba(28,21,16,0.96);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:flex-start;padding-top:6px;
+  z-index:200;
+}
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;background:none;border:none;cursor:pointer;
+  color:rgba(255,255,255,0.3);font-family:'Noto Sans TC',sans-serif;
+  padding:6px 4px;transition:color 0.2s;position:relative;
+}
+.nav-btn.active{color:var(--gold);}
+.nav-btn.active::before{
+  content:'';position:absolute;top:0;left:20%;right:20%;height:2px;
+  background:var(--gold);border-radius:0 0 3px 3px;
+}
+.nav-icon{font-size:18px;line-height:1;}
+.nav-label{font-size:9.5px;letter-spacing:0.03em;line-height:1;}
+
+/* UTILITY */
+.mt-8{margin-top:8px;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-kicker">✈ Travel Itinerary 2026</div>
+  <div class="hero-title">日本 11 天<br><em>名古屋・京都・奈良</em></div>
+  <div class="hero-route">4月6日 → 4月16日・10晚</div>
+  <div class="hero-chips">
+    <div class="hero-chip">👥 2人同行</div>
+    <div class="hero-chip">♿ 長輩友善</div>
+    <div class="hero-chip">🌸 春櫻季節</div>
+    <div class="hero-chip hot">⚠️ 夜櫻只到4/12</div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showPage('schedule')">📅 每日行程</button>
+  <button class="tab-btn" onclick="showPage('transport')">🚆 交通</button>
+  <button class="tab-btn" onclick="showPage('hotel')">🏨 住宿</button>
+  <button class="tab-btn" onclick="showPage('luggage')">🎒 行李</button>
+  <button class="tab-btn" onclick="showPage('budget')">💰 預算</button>
+  <button class="tab-btn" onclick="showPage('info')">📋 資訊</button>
+</div>
+
+<!-- ======== SCHEDULE ======== -->
+<div id="page-schedule" class="page active">
+
+  <div class="alert">
+    ⚠️ <strong>醍醐寺夜櫻活動截止 4/12（日）！</strong><br>
+    請立即至 KKday 或 Klook 購票。18:30–21:30 ・平日¥1,800・假日¥2,000
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="overview-card">
+    <div class="ov-grid">
+      <div class="ov-item"><div class="ov-k">名古屋</div><div class="ov-v">4/6 – 4/9</div></div>
+      <div class="ov-item"><div class="ov-k">京都</div><div class="ov-v">4/9 – 4/16</div></div>
+      <div class="ov-item"><div class="ov-k">去程</div><div class="ov-v">CX530</div></div>
+      <div class="ov-item"><div class="ov-k">回程</div><div class="ov-v">CX565</div></div>
+    </div>
+    <div class="ov-btns">
+      <a class="ov-btn primary" href="https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station&destination=Kansai+International+Airport&travelmode=transit" target="_blank">✈️ 京都站→關西機場</a>
+      <a class="ov-btn" href="https://www.google.com/maps/search/?api=1&query=Daiwa+Roynet+Hotel+Kyoto+Shijokarasuma" target="_blank">🏨 京都飯店</a>
+      <a class="ov-btn" href="https://www.google.com/maps/search/?api=1&query=Smile+Hotel+Nagoya+Shinkansenguchi" target="_blank">🏨 名古屋飯店</a>
+    </div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-wrap open">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>1</span></div>
+      <div class="day-info">
+        <div class="day-date">4月6日（一）</div>
+        <div class="day-title">台北 → 名古屋 ✈️</div>
+        <div class="day-desc">抵達・入住・矢場とん晚餐</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight">✨ 今日重點：第一天只求順利進市區、入住、吃晚餐、早休息。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">下午抵達後不要再塞景點，18:30 前吃完晚餐最舒服。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">機場與名古屋站傍晚通勤時段人多，拖行李多抓 15–20 分鐘。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若出關延遲，晚餐改飯店附近，不特地跑矢場とん也沒關係。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">11:35</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">✈️ CX530 桃園 → 名古屋</div>
+            <div class="tl-desc">國泰航空・A330-300・含餐・2小時55分</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🛬 抵達中部國際機場（NGO）</div>
+            <div class="tl-desc">出關・提取行李・換日圓</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 電梯完善</span></div>
+            <div class="tl-btns"><a class="tl-btn" href="https://www.google.com/maps/dir/?api=1&origin=Chubu+Centrair+International+Airport&destination=Smile+Hotel+Nagoya+Shinkansenguchi" target="_blank">🧭 機場→飯店導航</a></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">16:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚆 名鐵 → 名古屋站 → 飯店</div>
+            <div class="tl-tags"><span class="tl-tag">約35分</span><span class="tl-tag">¥1,250/人</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:15</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏨 Smile Hotel Check-in（15:00後）</div>
+            <div class="tl-desc">距名古屋站步行約5分鐘</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍱 晚餐：矢場とん 味噌豬排</div>
+            <div class="tl-desc">名古屋必吃！約¥1,500/人</div>
+            <div class="tl-btns"><a class="tl-btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=Smile+Hotel+Nagoya+Shinkansenguchi&destination=Yabaton+Yabacho+Honten" target="_blank">🍱 飯店→矢場とん</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥5,500（TWD 1,100）</div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>2</span></div>
+      <div class="day-info">
+        <div class="day-date">4月7日（二）</div>
+        <div class="day-title">犬山城下町一日遊 🏯</div>
+        <div class="day-desc">Kako早餐・犬山・手羽先</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight">✨ 今日重點：老街、小吃、木曾川散步，保留悠閒感。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">10:30 前進入犬山城下町最舒服；中午後人開始多。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">犬山城下町中午後熱鬧，熱門小吃會排隊。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若人太多，專注逛城下町與河邊，不一定要爬天守。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">08:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">☕ 早餐：Coffee House Kako</div>
+            <div class="tl-desc">名古屋早餐文化代表！厚片土司+咖啡・約¥800/人</div>
+            <div class="tl-btns"><a class="tl-btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=Smile+Hotel+Nagoya+Shinkansenguchi&destination=Coffee+House+Kako" target="_blank">☕ 飯店→Kako</a></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">09:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚆 名鐵犬山線 → 犬山站</div>
+            <div class="tl-tags"><span class="tl-tag">約30分</span><span class="tl-tag">¥570/人</span></div>
+            <div class="tl-btns"><a class="tl-btn" href="https://www.google.com/maps/dir/?api=1&origin=Nagoya+Station&destination=Inuyama+Station&travelmode=transit" target="_blank">🚆 名古屋→犬山</a></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏯 犬山城 ＋ 城下町散步</div>
+            <div class="tl-desc">入場¥550・天守閣為日本最古老之一</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 天守閣內有陡梯，外圍平坦</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍡 城下町午餐＋木曾川散步</div>
+            <div class="tl-desc">五平餅、田楽、抹茶冰淇淋</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🛍️ 回名古屋・大須商店街</div>
+            <div class="tl-desc">古著、電器、小吃・名古屋最有趣商圈</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍗 晚餐：世界の山ちゃん 手羽先</div>
+            <div class="tl-desc">名古屋名物辣雞翅・約¥2,000/人</div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥6,000（TWD 1,200）</div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>3</span></div>
+      <div class="day-info">
+        <div class="day-date">4月8日（三）</div>
+        <div class="day-title">名古屋城・熱田神宮・鰻魚飯 🍱</div>
+        <div class="day-desc">名古屋市區精華日</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight">✨ 今日重點：代表景點＋鰻魚飯一次收齊。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">名古屋城 09:30 進場最佳；蓬萊軒 11:30 前或 13:30 後排隊壓力較小。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">蓬萊軒午間最容易排隊；強烈建議提前預約。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若蓬萊軒排太久，可先參拜神宮後再回頭吃。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">08:00</div><div class="tl-dot"></div>
+          <div class="tl-content"><div class="tl-spot">☕ 早餐：Coffee House Kako</div><div class="tl-desc">再訪！嘗試不同口味</div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">09:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏯 名古屋城 參觀</div>
+            <div class="tl-desc">入場¥500・本丸御殿金碧輝煌</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 有電梯和輪椅租借</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🛕 熱田神宮 參拜</div>
+            <div class="tl-desc">免費・全日本第二重要神宮</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 主要參道平坦</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍱 午餐：熱田蓬萊軒 鰻魚飯</div>
+            <div class="tl-desc">ひつまぶし・約¥4,000/人</div>
+            <div class="tl-tags"><span class="tl-tag">⚠️ 強烈建議提前預約！</span></div>
+            <div class="tl-btns"><a class="tl-btn" href="https://www.google.com/maps/search/?api=1&query=Atsuta+Houraiken+Jingu-ten" target="_blank">🗺 蓬萊軒地圖</a></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">16:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏨 回飯店整理行李</div>
+            <div class="tl-desc">明天一早退房，請提前打包完畢</div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥10,000（TWD 2,000）</div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>4</span></div>
+      <div class="day-info">
+        <div class="day-date">4月9日（四）</div>
+        <div class="day-title">名古屋 → 京都 🚄 城市開場升級版</div>
+        <div class="day-desc">拉麵小路・新風館・京都塔夜景</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight upgrade">🔥 升級亮點：轉移日也有城市感，進京都第一天就開始有旅行記憶點。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">京都塔建議在日落前30–45分上去，最有層次。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">京都站中午很多人，但新風館下午分散；京都塔傍晚人會多一點。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若到京都太累，新風館保留，京都塔改成晚餐後看情況。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">09:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚄 のぞみ 名古屋→京都</div>
+            <div class="tl-tags"><span class="tl-tag">約35分</span><span class="tl-tag">¥3,440/人</span><span class="tl-tag">需購指定席</span></div>
+            <div class="tl-btns"><a class="tl-btn" href="https://www.google.com/maps/dir/?api=1&origin=Nagoya+Station&destination=Kyoto+Station&travelmode=transit" target="_blank">🚄 名古屋→京都</a></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏨 抵達京都・行李寄放飯店</div>
+            <div class="tl-desc">Daiwa Roynet 14:00才可入住，先寄放行李</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍜 午餐：京都拉麵小路</div>
+            <div class="tl-desc">京都站內・方便又有氣氛</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">14:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏨 飯店 Check-in</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏙️ 京都新風館 探索</div>
+            <div class="tl-desc">ACE Hotel・精品店・餐廳・城市感十足</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🗼 京都塔 日落夜景</div>
+            <div class="tl-desc">白天黃昏夜景一次收！約¥1,300/人</div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥11,000（TWD 2,200）</div>
+    </div>
+  </div>
+
+  <!-- DAY 5 swapped -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>5</span></div>
+      <div class="day-info">
+        <div class="day-date">4月10日（五）平日</div>
+        <div class="day-title">嵐山平日升級版 🎋</div>
+        <div class="day-desc">竹林・渡月橋・老街・小火車</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight upgrade">🔥 升級亮點：嵐山移到平日是正解，早到可以把人潮差距拉很大。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">08:30 出發、09:30 前到竹林最理想；小火車建議下午搭。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">09:30 前最舒服；10:30 後開始多；13:00 後明顯熱鬧。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若小火車票買不到，保留竹林+渡月橋+老街午餐，照樣很好玩。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">08:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚆 出發前往嵐山</div>
+            <div class="tl-desc">阪急嵐山線・約25分・¥220/人</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">09:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🎋 竹林小徑</div>
+            <div class="tl-desc">先走竹林，再去渡月橋，順序最對</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 地面平坦</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🛕 天龍寺 ＋ 渡月橋</div>
+            <div class="tl-desc">世界遺產庭園・¥500</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍱 嵐山老街午餐</div>
+            <div class="tl-desc">湯豆腐・蕎麥麵・約¥2,000/人</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">14:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚂 嵯峨野小火車</div>
+            <div class="tl-desc">沿保津川峽谷而行・¥880/人</div>
+            <div class="tl-tags"><span class="tl-tag">⚠️ 需提前購票！常售罄</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏙️ 回京都市區・輕鬆晚餐</div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥8,000（TWD 1,600）</div>
+    </div>
+  </div>
+
+  <!-- DAY 6 swapped -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>6</span></div>
+      <div class="day-info">
+        <div class="day-date">4月11日（六）週末</div>
+        <div class="day-title">金閣寺・龍安寺 ＋ 醍醐寺夜櫻 🌸</div>
+        <div class="day-desc">白天文化・晚上夜櫻主場</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight upgrade">🔥 升級亮點：把週末留給金閣寺路線，比週末去嵐山更合理；下午務必休息。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">金閣寺 10:00 左右很剛好；17:30 前出發去醍醐寺較穩。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">金閣寺週末人多，但比嵐山影響小；下午15:30前要回飯店休息。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若白天已累，龍安寺直接刪掉，保留下午休息體力。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">10:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">✨ 金閣寺</div>
+            <div class="tl-desc">入場¥500・世界遺產・鏡湖池美景</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 主要道路平整</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🪨 龍安寺（石庭）可選</div>
+            <div class="tl-desc">入場¥600・枯山水石庭・順路加分景點</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏨 回飯店休息</div>
+            <div class="tl-desc">⚠️ 這段很重要！晚上有夜間活動，保留體力</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚇 出發前往醍醐寺</div>
+            <div class="tl-desc">地鐵東西線→醍醐站・約20分・¥260/人</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🌸 醍醐寺 NAKED 夜櫻</div>
+            <div class="tl-desc">光・音・香の演出×夜桜・最終入場20:50</div>
+            <div class="tl-tags"><span class="tl-tag">⚠️ 週六¥2,000/人</span><span class="tl-tag">請提前購票！</span></div>
+            <div class="tl-btns"><a class="tl-btn" href="https://www.google.com/maps/search/?api=1&query=Daigoji+Temple+Kyoto" target="_blank">🌸 醍醐寺地圖</a></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">21:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚇 搭地鐵回飯店</div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥9,000（TWD 1,800）</div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>7</span></div>
+      <div class="day-info">
+        <div class="day-date">4月12日（日）</div>
+        <div class="day-title">清水寺・寫真美術館・GRACE KING 晚餐 📸</div>
+        <div class="day-desc">18:00 與 GRACE KING 晚餐約會</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight">✨ 今日重點：上午經典，下午文化質感，晚上約會，整天節奏很完整。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">清水寺 09:00 左右最理想；18:00 前10–15分到餐廳最穩。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">清水寺、二年坂是高密度觀光區，越晚越擠。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若下午累了，可刪掉新風館，直接回飯店整理後去晚餐。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">09:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🛕 清水寺</div>
+            <div class="tl-desc">入場¥500・建議搭計程車到較高處入口</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 仁王門前石板坡道需注意</span></div>
+            <div class="tl-btns"><a class="tl-btn" href="https://www.google.com/maps/dir/?api=1&origin=Daiwa+Roynet+Hotel+Kyoto+Shijokarasuma&destination=Kiyomizu-dera" target="_blank">🛕 飯店→清水寺</a></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🛍️ 二年坂・三年坂 散步</div>
+            <div class="tl-desc">清水燒・京漬物・抹茶甜點</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">📷 京都寫真美術館</div>
+            <div class="tl-desc">藝術攝影展覽・氛圍沉靜</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 完善無障礙設施</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏙️ 新風館下午茶（可選）</div>
+            <div class="tl-desc">依當天體力調整，晚餐前不要走太滿</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍽️ 與 GRACE KING 晚餐 ⭐</div>
+            <div class="tl-tags"><span class="tl-tag">Dinner with GRACE KING</span></div>
+            <div class="tl-btns">
+              <a class="tl-btn green" href="https://maps.app.goo.gl/x3PdL2a2Gn7bWS4x9?g_st=ic" target="_blank">🍽️ 打開晚餐地點</a>
+              <a class="tl-btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=Kyoto+Museum+of+Photography&destination=https://maps.app.goo.gl/x3PdL2a2Gn7bWS4x9" target="_blank">🧭 美術館→晚餐</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥7,000（TWD 1,400）</div>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>8</span></div>
+      <div class="day-info">
+        <div class="day-date">4月13日（一）</div>
+        <div class="day-title">奈良升級版一日遊 🦌</div>
+        <div class="day-desc">公園・東大寺・奈良町文青街</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight upgrade">🔥 升級亮點：加進奈良町之後，從觀光行程變成有故事感的一天。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">奈良公園早上最適合；奈良町下午慢逛最有味道。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">奈良公園上午就不少，但空間大；東大寺中午前後最熱鬧。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若走累了，春日大社可直接不排，把重點留給奈良町咖啡店。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">08:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚆 搭近鐵前往奈良</div>
+            <div class="tl-tags"><span class="tl-tag">約45分</span><span class="tl-tag">¥760/人</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">09:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🦌 奈良公園・餵鹿</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 地面平整</span><span class="tl-tag">鹿仙貝¥200</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏛️ 東大寺 大佛殿</div>
+            <div class="tl-desc">入場¥1,000・世界最大木造建築</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 無障礙入口在右側</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🛕 春日大社 參拜（可選）</div>
+            <div class="tl-desc">免費・森林參道療癒</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍱 午餐：奈良市區</div>
+            <div class="tl-desc">柿の葉寿司・葛切り甜點・約¥1,500/人</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">14:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏘️ 奈良町（ならまち）散策</div>
+            <div class="tl-desc">老屋街景・小店・咖啡・有故事感</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚆 搭近鐵回京都</div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥8,000（TWD 1,600）</div>
+    </div>
+  </div>
+
+  <!-- DAY 9 -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>9</span></div>
+      <div class="day-info">
+        <div class="day-date">4月14日（二）</div>
+        <div class="day-title">宇治質感升級版 🍵</div>
+        <div class="day-desc">平等院・中村藤吉・抹茶體驗</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight upgrade">🔥 升級亮點：精髓不是跑點，而是把節奏放慢，享受抹茶與河景。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">09:30 左右到平等院最舒服；中村藤吉避開12:00正午高峰。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">平等院上午可接受；中村藤吉中午最容易排隊。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若中村藤吉排太久，先去宇治川散步，下午回頭吃甜點。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">09:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚆 JR奈良線 京都→宇治</div>
+            <div class="tl-tags"><span class="tl-tag">約17分</span><span class="tl-tag">¥240/人</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">09:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🛕 平等院鳳凰堂</div>
+            <div class="tl-desc">入場¥700・日幣10元硬幣上的圖案！</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 庭院有無障礙通道</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍵 中村藤吉本店</div>
+            <div class="tl-desc">抹茶麵・抹茶聖代都很值得・約¥2,000/人</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🌊 宇治川散步・抹茶巡店</div>
+            <div class="tl-desc">宇治上神社（最古神社建築）→ 河邊漫步</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚆 JR 回京都・錦市場逛逛</div>
+            <div class="tl-desc">京都の台所・醃漬物・串燒</div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥6,000（TWD 1,200）</div>
+    </div>
+  </div>
+
+  <!-- DAY 10 -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>10</span></div>
+      <div class="day-info">
+        <div class="day-date">4月15日（三）</div>
+        <div class="day-title">京都收尾升級版 ⛩️</div>
+        <div class="day-desc">伏見稻荷・鴨川・最後晚餐</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight upgrade">🔥 升級亮點：早上神社、下午河邊、晚上用一頓好的晚餐收尾。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">伏見稻荷最好08:00前後到；鴨川適合15:00後慢慢坐到傍晚。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">伏見稻荷10:00後明顯變多；鴨川人多但分散。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若人太多，只拍入口與前段鳥居，提早回京都市區吃午餐。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">08:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">⛩️ 伏見稻荷大社・千本鳥居</div>
+            <div class="tl-desc">免費參拜・早去人少・前段平坦好走</div>
+            <div class="tl-tags"><span class="tl-tag">♿ 前段平坦，後段山路</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍡 稻荷茶屋 早餐休息</div>
+            <div class="tl-desc">名物：雀の丸焼き・稻荷壽司</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🍜 午餐：京都站附近</div>
+            <div class="tl-desc">最後一頓午餐・京都拉麵小路</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">14:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🌊 鴨川散步・咖啡・收心</div>
+            <div class="tl-desc">最後一天很適合慢慢坐著看風景</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">16:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏨 回飯店整理行李</div>
+            <div class="tl-desc">明天11:00前退房，請完成打包</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🎌 最後晚餐：壽司 / 和牛 / 懷石 擇一</div>
+            <div class="tl-desc">建議吃一頓有儀式感的餐廳・為旅程畫下完美句號</div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日預估：約¥7,000（TWD 1,400）</div>
+    </div>
+  </div>
+
+  <!-- DAY 11 -->
+  <div class="day-wrap">
+    <div class="day-head" onclick="toggleDay(this)">
+      <div class="day-num-badge">DAY<span>11</span></div>
+      <div class="day-info">
+        <div class="day-date">4月16日（四）</div>
+        <div class="day-title">京都 → 關西機場 → 台北 ✈️</div>
+        <div class="day-desc">退房・前往機場・返台</div>
+      </div>
+      <div class="day-arrow">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="highlight">✨ 今日重點：最後一天要贏在緩衝時間，不要拖行李趕路。</div>
+      <div class="tip-grid">
+        <div class="tip-box"><div class="tip-box-title">⏰ 最佳時間</div><div class="tip-box-body">至少比理論值再提早20–30分出發最安心。</div></div>
+        <div class="tip-box"><div class="tip-box-title">👥 人潮提示</div><div class="tip-box-body">京都站與機場報到區中午後常有排隊，尤其國際線。</div></div>
+        <div class="tip-box"><div class="tip-box-title">🅱 備用方案</div><div class="tip-box-body">若行李很多，可提早出發，先到京都站再慢慢進機場。</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">11:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏨 飯店退房（最晚）</div>
+            <div class="tl-desc">退房前先把手提物品整理好</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:30</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🚆 特急はるか 京都→關西空港</div>
+            <div class="tl-tags"><span class="tl-tag">約75分</span><span class="tl-tag">¥1,910/人</span><span class="tl-tag">指定席</span></div>
+            <div class="tl-btns"><a class="tl-btn" href="https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station&destination=Kansai+International+Airport&travelmode=transit" target="_blank">✈️ 京都站→關西機場</a></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🛫 抵達關西空港・辦理報到</div>
+            <div class="tl-desc">CX565・至少3小時前到・國際線出境</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">16:20</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">✈️ CX565 起飛 關西→台北</div>
+            <div class="tl-desc">2小時55分・含餐・18:15抵達桃園</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18:15</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-spot">🏠 抵達桃園・歡迎回家！🎉</div>
+          </div>
+        </div>
+      </div>
+      <div class="day-budget">💰 今日：交通¥3,820</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== TRANSPORT ======== -->
+<div id="page-transport" class="page">
+
+  <div class="sec-label">✈️ 航班</div>
+
+  <div class="flight-card">
+    <div class="fl-route">
+      <div class="fl-city"><div class="fl-code">TPE</div><div class="fl-name">桃園</div></div>
+      <div class="fl-mid"><div class="fl-num">CX530・國泰航空</div><div class="fl-bar"></div><div class="fl-dur">2h 55m</div></div>
+      <div class="fl-city" style="text-align:right"><div class="fl-code">NGO</div><div class="fl-name">名古屋</div></div>
+    </div>
+    <div class="fl-times">
+      <div><div class="fl-t">11:35</div><div class="fl-d">4月6日（一）</div></div>
+      <div style="text-align:right"><div class="fl-t">15:30</div><div class="fl-d">4月6日（一）</div></div>
+    </div>
+    <div class="fl-chips"><div class="fl-chip">A330-300</div><div class="fl-chip">經濟艙</div><div class="fl-chip">含餐</div><div class="fl-chip">寄艙23kg</div></div>
+  </div>
+
+  <div class="flight-card">
+    <div class="fl-route">
+      <div class="fl-city"><div class="fl-code">KIX</div><div class="fl-name">關西</div></div>
+      <div class="fl-mid"><div class="fl-num">CX565・國泰航空</div><div class="fl-bar"></div><div class="fl-dur">2h 55m</div></div>
+      <div class="fl-city" style="text-align:right"><div class="fl-code">TPE</div><div class="fl-name">桃園</div></div>
+    </div>
+    <div class="fl-times">
+      <div><div class="fl-t">16:20</div><div class="fl-d">4月16日（四）</div></div>
+      <div style="text-align:right"><div class="fl-t">18:15</div><div class="fl-d">4月16日（四）</div></div>
+    </div>
+    <div class="fl-chips"><div class="fl-chip">A330-300</div><div class="fl-chip">經濟艙</div><div class="fl-chip">含餐</div><div class="fl-chip">寄艙23kg</div></div>
+  </div>
+
+  <div class="sec-label">🚆 主要交通段</div>
+
+  <div class="tr-card">
+    <div class="tr-row"><div><div class="tr-from-to">中部機場 → 名古屋站</div><div class="tr-method">名鐵・♿ 電梯完善</div></div><div class="tr-right"><div class="tr-time">約35分</div><div class="tr-cost">¥1,250/人</div></div></div>
+    <div class="tr-row"><div><div class="tr-from-to">名古屋站 → 犬山站</div><div class="tr-method">名鐵犬山線</div></div><div class="tr-right"><div class="tr-time">約30分</div><div class="tr-cost">¥570/人</div></div></div>
+    <div class="tr-row"><div><div class="tr-from-to">名古屋 → 京都</div><div class="tr-method">新幹線 のぞみ・需購指定席</div></div><div class="tr-right"><div class="tr-time">約35分</div><div class="tr-cost">¥3,440/人</div></div></div>
+    <div class="tr-row"><div><div class="tr-from-to">四条烏丸 → 嵐山</div><div class="tr-method">阪急嵐山線・桂站換車</div></div><div class="tr-right"><div class="tr-time">約25分</div><div class="tr-cost">¥220/人</div></div></div>
+    <div class="tr-row"><div><div class="tr-from-to">京都 → 奈良</div><div class="tr-method">近鐵・♿ 電梯</div></div><div class="tr-right"><div class="tr-time">約45分</div><div class="tr-cost">¥760/人</div></div></div>
+    <div class="tr-row"><div><div class="tr-from-to">京都 → 宇治</div><div class="tr-method">JR奈良線</div></div><div class="tr-right"><div class="tr-time">約17分</div><div class="tr-cost">¥240/人</div></div></div>
+    <div class="tr-row"><div><div class="tr-from-to">京都 → 醍醐寺</div><div class="tr-method">地鐵東西線→醍醐站</div></div><div class="tr-right"><div class="tr-time">約20分</div><div class="tr-cost">¥260/人</div></div></div>
+    <div class="tr-row"><div><div class="tr-from-to">京都 → 關西空港</div><div class="tr-method">特急はるか・需指定席</div></div><div class="tr-right"><div class="tr-time">約75分</div><div class="tr-cost">¥1,910/人</div></div></div>
+  </div>
+
+  <div class="info-card">
+    <div class="ic-title">💳 交通卡建議</div>
+    <div class="ic-body">
+      <div class="ic-highlight">🔵 建議全程使用 <strong>ICOCA</strong> 或 <strong>Suica</strong>，名古屋、京都、奈良、宇治全線通用，方便不需每次買票</div>
+      名古屋機場下機後可購買 <strong>manaca 卡</strong>，或直接用 Suica 全程。京都・奈良地區均可在便利店或車站加值。<br><br>
+      夜櫻、清水寺回程等時段，必要時直接補短程計程車，整體舒適度會大幅提升。
+    </div>
+  </div>
+</div>
+
+<!-- ======== HOTEL ======== -->
+<div id="page-hotel" class="page">
+
+  <div class="hotel-card">
+    <div class="hotel-head">🏙️ 名古屋・4/6–4/9（共3晚）</div>
+    <div class="hotel-body">
+      <div class="hotel-name">名古屋新幹線口微笑酒店</div>
+      <div class="hotel-name-en">Smile Hotel Nagoya Shinkansenguchi</div>
+      <div class="hotel-addr">📍 愛知縣名古屋市中村區椿町 21-20<br>步行至名古屋站約 5 分鐘</div>
+      <div class="hotel-tags"><div class="hotel-tag">✅ 已確認</div><div class="hotel-tag">禁菸</div><div class="hotel-tag">小型雙人房</div><div class="hotel-tag">行李寄存</div></div>
+      <div class="hotel-info">
+        ✅ 入住：4/6 15:00 後<br>
+        ✅ 退房：4/9 06:00–11:00<br>
+        📋 訂單號：454302231064
+      </div>
+      <div class="tl-btns mt-8"><a class="tl-btn" href="https://www.google.com/maps/search/?api=1&query=Smile+Hotel+Nagoya+Shinkansenguchi" target="_blank">📍 飯店地圖</a></div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-head">🌸 京都・4/9–4/16（共7晚）</div>
+    <div class="hotel-body">
+      <div class="hotel-name">京都四条烏丸大和ROYNET酒店</div>
+      <div class="hotel-name-en">Daiwa Roynet Hotel KYOTO-SHIJYOKARASUMA</div>
+      <div class="hotel-addr">📍 京都市下京區四条通烏丸東入長刀鉾町<br>地鐵四条站步行約 3 分鐘</div>
+      <div class="hotel-tags"><div class="hotel-tag">✅ 已確認</div><div class="hotel-tag">四条烏丸</div><div class="hotel-tag">交通便利</div></div>
+      <div class="hotel-info">
+        ✅ 入住：4/9 14:00 後<br>
+        ✅ 退房：4/16 11:00 前<br>
+        📋 確認號：1128144361353106<br>
+        📋 訂單號：454301131574
+      </div>
+      <div class="hotel-warn">⚠️ 不可取消・到店另付 ¥137.02<br>入住人需與訂單姓名一致，請出示護照</div>
+      <div class="tl-btns mt-8"><a class="tl-btn" href="https://www.google.com/maps/search/?api=1&query=Daiwa+Roynet+Hotel+Kyoto+Shijokarasuma" target="_blank">📍 飯店地圖</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== LUGGAGE ======== -->
+<div id="page-luggage" class="page">
+  <div style="font-size:12px;color:var(--muted);margin-bottom:14px">點擊項目打勾確認已準備好 ✓</div>
+  <div class="cl-section">
+    <div class="cl-section-title">📄 證件 & 金融</div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">護照（有效期6個月以上）</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">機票截圖（CX530 & CX565）</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">飯店訂單（名古屋 & 京都）</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">日圓現金<div class="cl-sub">各換 JPY 30,000–40,000/人</div></div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">信用卡（Visa/Master 各一）</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">醍醐寺夜櫻票<div class="cl-sub">⚠️ 活動只到4/12，請立即購買！</div></div></div></div>
+  </div>
+  <div class="cl-section">
+    <div class="cl-section-title">👕 衣物</div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">薄外套 / 防風外套<div class="cl-sub">4月早晚涼，日夜溫差約10°C</div></div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">舒適步行鞋（已穿過的）<div class="cl-sub">每天超過10,000步！</div></div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">洋蔥式穿搭上衣（可疊穿）</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">折疊傘</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">拖鞋（飯店用）</div></div></div>
+  </div>
+  <div class="cl-section">
+    <div class="cl-section-title">💊 藥品（長輩必備）</div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">腸胃藥（止瀉、消化）</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">感冒藥 & 退燒藥</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">痠痛貼布 / 噴劑<div class="cl-sub">走路多，腳踝膝蓋都需要</div></div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">OK繃 & 防磨腳貼</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">長輩慣用藥（11天份）</div></div></div>
+  </div>
+  <div class="cl-section">
+    <div class="cl-section-title">📱 電子 & 配件</div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">日本 SIM 卡 / WiFi 分享器<div class="cl-sub">建議台灣出發前先買好</div></div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">行動電源（充飽電）</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">相機 & 充電線</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">Suica / ICOCA 卡<div class="cl-sub">日本當地買或手機設定</div></div></div></div>
+  </div>
+  <div class="cl-section">
+    <div class="cl-section-title">🧴 盥洗 & 其他</div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">防曬乳（SPF50以上）</div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">環保購物袋<div class="cl-sub">日本超市需自備或付費</div></div></div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div><div class="cl-label">旅遊保險確認書<div class="cl-sub">強烈建議購買含醫療保障</div></div></div></div>
+  </div>
+</div>
+
+<!-- ======== BUDGET ======== -->
+<div id="page-budget" class="page">
+  <div class="budget-hero">
+    <div class="bh-label">估算總預算（2人）</div>
+    <div class="bh-amount">TWD 86,000</div>
+    <div class="bh-sub">預算上限10萬・尚餘約 $14,000 備用</div>
+  </div>
+  <div class="budget-rows">
+    <div class="b-row"><div class="b-icon-wrap">✈️</div><div class="b-label-wrap"><div class="b-label">機票（2人）</div><div class="b-sub">國泰 CX530/565</div></div><div class="b-amount paid">已付</div></div>
+    <div class="b-row"><div class="b-icon-wrap">🏨</div><div class="b-label-wrap"><div class="b-label">住宿（10晚）</div><div class="b-sub">名古屋3晚＋京都7晚</div></div><div class="b-amount paid">已付</div></div>
+    <div class="b-row"><div class="b-icon-wrap">🍱</div><div class="b-label-wrap"><div class="b-label">餐飲（11天）</div><div class="b-sub">含鰻魚飯、京料理</div></div><div class="b-amount">~$35,000</div></div>
+    <div class="b-bar"><div class="b-bar-fill" style="width:41%"></div></div>
+    <div class="b-row"><div class="b-icon-wrap">🚆</div><div class="b-label-wrap"><div class="b-label">當地交通</div><div class="b-sub">新幹線・地鐵・巴士</div></div><div class="b-amount">~$15,000</div></div>
+    <div class="b-bar"><div class="b-bar-fill" style="width:17%"></div></div>
+    <div class="b-row"><div class="b-icon-wrap">🎟️</div><div class="b-label-wrap"><div class="b-label">景點門票</div><div class="b-sub">含夜櫻活動</div></div><div class="b-amount">~$6,000</div></div>
+    <div class="b-bar"><div class="b-bar-fill" style="width:7%"></div></div>
+    <div class="b-row"><div class="b-icon-wrap">🛍️</div><div class="b-label-wrap"><div class="b-label">購物伴手禮</div><div class="b-sub">藥妝・食品・紀念品</div></div><div class="b-amount">~$20,000</div></div>
+    <div class="b-bar"><div class="b-bar-fill" style="width:23%"></div></div>
+    <div class="b-row"><div class="b-icon-wrap">🆘</div><div class="b-label-wrap"><div class="b-label">雜費備用</div><div class="b-sub">計程車・緊急備用</div></div><div class="b-amount">~$10,000</div></div>
+    <div class="b-bar"><div class="b-bar-fill" style="width:12%"></div></div>
+  </div>
+  <div style="font-size:12px;color:var(--muted);text-align:center;padding:8px;line-height:1.6">實際花費依餐廳選擇、購物與計程車使用頻率增減</div>
+</div>
+
+<!-- ======== INFO ======== -->
+<div id="page-info" class="page">
+
+  <div class="info-card">
+    <div class="ic-title">📶 網路方案</div>
+    <div class="ic-body">
+      <div class="ic-highlight">建議台灣出發前購買日本 SIM 卡，抵達後直接插卡使用</div>
+      推薦：<strong>IIJmio</strong>、<strong>HIS Mobile</strong>、<strong>日本橋電信</strong>・15天無限方案 TWD 600–900<br>
+      或選擇 <strong>WiFi 分享器</strong>（可兩人共用）約 TWD 100–150/天
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="ic-title">💴 換匯建議</div>
+    <div class="ic-body">
+      <div class="ic-highlight">建議台灣先換好 JPY，匯率通常優於日本當地</div>
+      各換 JPY 30,000–40,000/人，不足可用：<br>
+      • 日本 <strong>7-Eleven（セブン銀行）ATM</strong>（支援Visa/Master）<br>
+      • <strong>WISE 卡</strong>（手續費低，推薦）
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="ic-title">🌸 醍醐寺夜櫻</div>
+    <div class="ic-body">
+      <div class="ic-warn">⚠️ 活動至 4/12 截止！請盡快購票</div>
+      • KKday / Klook 搜尋「醍醐寺 NAKED 夜櫻 2026」<br>
+      • 時間：18:30–21:30（最終入場 20:50）<br>
+      • 票價：平日¥1,800・假日¥2,000
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="ic-title">♿ 無障礙整理</div>
+    <div class="ic-body">
+      <div class="ic-highlight">✅ 友善：奈良公園・東大寺・天龍寺・竹林小徑・寫真美術館・京都站</div>
+      <div class="ic-warn">⚠️ 需注意：清水寺（石板坡道）・伏見稻荷後段（山路）・犬山城天守閣內部</div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="ic-title">📱 必備 App</div>
+    <div class="ic-body" style="line-height:2.2">
+      🗺 <strong>Google Maps</strong>・離線下載地圖<br>
+      🚆 <strong>乗換案内</strong>（Jorudan）・查路線<br>
+      🍽️ <strong>食べログ</strong>・查餐廳評分<br>
+      💬 <strong>Google翻譯</strong>・相機即時翻譯<br>
+      ☁️ <strong>Weather Japan</strong>・天氣預報
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="ic-title">🆘 緊急聯絡</div>
+    <div class="ic-body" style="line-height:2.2">
+      🚑 日本急救：<strong>119</strong><br>
+      🚔 日本警察：<strong>110</strong><br>
+      🇹🇼 台灣駐大阪辦事處：<strong>06-6443-8481</strong><br>
+      ✈️ 國泰航空24h：<strong>02-2715-2333</strong>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showPage('schedule');setNav(this)">
+    <div class="nav-icon">📅</div><div class="nav-label">行程</div>
+  </button>
+  <button class="nav-btn" onclick="showPage('transport');setNav(this)">
+    <div class="nav-icon">🚆</div><div class="nav-label">交通</div>
+  </button>
+  <button class="nav-btn" onclick="showPage('hotel');setNav(this)">
+    <div class="nav-icon">🏨</div><div class="nav-label">住宿</div>
+  </button>
+  <button class="nav-btn" onclick="showPage('luggage');setNav(this)">
+    <div class="nav-icon">🎒</div><div class="nav-label">行李</div>
+  </button>
+  <button class="nav-btn" onclick="showPage('budget');setNav(this)">
+    <div class="nav-icon">💰</div><div class="nav-label">預算</div>
+  </button>
+  <button class="nav-btn" onclick="showPage('info');setNav(this)">
+    <div class="nav-icon">📋</div><div class="nav-label">資訊</div>
+  </button>
+</nav>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const tabs=['schedule','transport','hotel','luggage','budget','info'];
+  document.querySelectorAll('.tab-btn')[tabs.indexOf(id)].classList.add('active');
+  window.scrollTo(0,0);
+}
+function setNav(btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function toggleDay(head){
+  head.parentElement.classList.toggle('open');
+}
+function toggleCheck(item){
+  item.classList.toggle('done');
+  item.querySelector('.cl-box').textContent=item.classList.contains('done')?'✓':'';
+}
+</script>
+</body>
+</html>
